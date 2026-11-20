@@ -60,3 +60,39 @@
   .community-page { background: white; }
   .community-card { break-inside: avoid; }
 }
+
+
+/* Sticker display gallery — shared card and footer styles remain separate. */
+.community-page main.community-wrap { width: min(1120px, 92%); }
+.community-intro {
+  max-width: none; margin-block: 30px 44px; padding: clamp(25px, 5vw, 62px);
+  border: 1px solid #b9d1bd; border-radius: 24px;
+  background: radial-gradient(ellipse at 98% 0%, #d4e6b2, transparent 64%), #e3eee3;
+}
+.community-intro > p { max-width: 63ch; }
+.community-intro > p:last-child { margin-bottom: 0; }
+.community-intro .community-eyebrow { color: #245f48; margin-top: 0; }
+.directory-heading { display: flex; align-items: start; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.directory-heading h2 { font-size: clamp(25px, 3vw, 36px); margin-bottom: 0; }
+.directory-total { border: 1px solid #b9d1bd; border-radius: 999px; background: #e6efe4; padding: 5px 13px; font-size: 13px; font-weight: 750; }
+.directory-tools:not([hidden]) { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-block: 18px 22px; }
+.directory-field { display: grid; gap: 4px; max-width: 410px; flex: 1 1 210px; font-size: 14px; font-weight: 700; }
+.directory-field input, .directory-tools button { font: inherit; min-height: 44px; border: 1px solid #879e90; border-radius: 10px; background: #fff; color: var(--ink); padding: 7px 12px; min-width: 0; }
+.directory-tools button { font-weight: 700; cursor: pointer; }
+.directory-tools button:disabled { opacity: .55; cursor: default; }
+.directory-tools :is(input,button):focus-visible { outline: 3px solid #ad591c; outline-offset: 3px; }
+.directory-tools output { font-size: 14px; color: var(--muted); margin: 0 0 9px 5px; }
+#sticker-directory { grid-template-columns: repeat(auto-fit, minmax(min(255px, 100%), 1fr)); gap: 16px; }
+#sticker-directory .community-card { display: flex; flex-direction: column; overflow: hidden; border-radius: 17px; box-shadow: 0 3px 10px #12342e0b; }
+#sticker-directory .community-card[hidden] { display: none; }
+#sticker-directory .community-card-copy { padding: 15px 16px 11px; flex: 1; height: auto; }
+#sticker-directory .community-card h3 { font-size: 18px; margin-bottom: 6px; }
+#sticker-directory .community-card-copy p { font-size: 14px; line-height: 1.45; margin: 0 0 2px; }
+#sticker-directory .community-card-copy > a { min-height: 44px; font-size: 13px; align-self: flex-start; }
+.directory-art { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; border-bottom: 1px solid var(--line); background: #e7ede4; }
+@media (max-width: 560px) {
+  .community-intro { margin-block: 18px 29px; border-radius: 18px; }
+  #sticker-directory { grid-template-columns: minmax(0, 1fr); }
+  .directory-tools output { flex-basis: 100%; margin-bottom: 0; }
+}
+@media print { .directory-tools { display: none !important; } }
